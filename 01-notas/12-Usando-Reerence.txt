@@ -1,0 +1,124 @@
+Durante la clase utilizamos el formato embedding para unir los datos del autor al libro 
+correspondiente.
+
+Vea un ejemplo simple del mismo proceso a continuación, pero usando el formato de referencia.
+
+
+En el archivo Libro.js:
+
+En lugar de autorSchema, agregamos la propiedad de autor con un ID del tipo MongoDB ObjectId como valor, 
+haciendo referencia a la colección de autores.
+
+const libroSchema = new mongoose.Schema(
+  {
+    id: {
+      type: mongoose.Schema.Types.ObjectId,
+    },
+    titulo: {
+      type: String,
+      required: true,
+    },
+    editorial: {
+      type: String,
+    },
+    precio: {
+      type: Number,
+    },
+    paginas: {
+      type: Number,
+    },
+    autor: {type: mongoose.Schema.Types.ObjectId, ref: 'autores', required: true}, /*Para reference*/
+  },
+  { versionKey: false }
+);
+
+
+En el archivo libroController.js:
+
+Cuando utilizamos referencias el autor ya no forma parte del objeto del libro. Por tanto, cada 
+libro se va a rellenar a partir de las referencias del autor.
+
+El método libro.find({}).populate("autor").exec(); utilizarán el ID ingresado en el campo de autor 
+del libro para buscar la referencia de este ID y “rellenar” la propiedad.
+
+static async listarLibros (req, res) {
+   try {
+     const listaLibros = await libro.find({}).populate("autor").exec();
+     res.status(200).json(listaLibros);
+   } catch (error) {
+     res.status(500).json({ message: `${error.message} - no fue posible hacer la consulta de libros` });
+   }
+ };
+
+
+El método de creación del libro sigue siendo el mismo que antes, ya que ahora el esquema del 
+Libro solo recibió la propiedad del autor con el tipo de dato ID.
+
+static async creaLibro (req, res) {
+   try {
+     const nuevoLibro = await libro.create(req.body);
+     res.status(201).json({ result: true, nuevoLibro: nuevoLibro });
+   } catch (error) {
+     res.status(500).json({
+        error: `Error: ${error.message} - No fue posible hacer el registro del libro`,
+      });
+   }
+ }
+
+----------------------------
+
+/*IMPORTANTE LEER, EN MI CASO NO USAMOS STATIC LO UNICO QUE HAY QUE CAMBIAR ES EN ESTA PARTE:
+await libro.create(req.body), SOLO CAMBIAMOS " libro " por " libroModel " YA QUE EN MI CASO SI INSTANCIAMOS
+LA CLASE*/
+
+-------------------------------
+
+PRUEBAS DE POSTMAN
+
+Ejecute una nueva prueba en Postman con POST a http://localhost:3000/autores agregando un nuevo autor:
+
+{
+   "nombre": "Gabriel García Márquez",
+   "nacionalidade": "Colombia"
+}
+
+
+El objeto agregado a la colección de autores debe tener la siguiente estructura:
+
+{
+   "nombre": "Gabriel García Márquez",
+   "nacionalidade": "Colombia",
+    "_id": "64c4303f71627bda06635b6f"
+}
+
+
+Copie el ID de autor recién creado y use estos datos para crear un nuevo libro en Postman con POST en http://localhost:3000/libros:
+
+{
+   "titulo": "Cien años de soledad",
+   "autor": "64c4303f71627bda06635b6f"
+}
+
+La respuesta deberá ser un libro nuevo con la siguiente estructura:
+
+{
+   "result": true,
+   "nuevoLibro": {
+       "titulo": "Cien años de soledad",
+       "autor": "64c4303f71627bda06635b6f",
+       "_id": "64c4306d71627bda06635b71"
+   }
+}
+
+
+Ahora, una solicitud GET a http://localhost:3000/libros debería devolver el libro con el autor “referenciado”:
+
+{
+    "_id": "64c4306d71627bda06635b71",
+    "titulo": "Cien años de soledad",
+    "autor": {
+        "_id": "64c4303f71627bda06635b6f",
+        "nombre": "Gabriel García Márquez",
+        "nacionalidade": "Colombia",
+    }
+}

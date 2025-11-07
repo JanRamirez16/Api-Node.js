@@ -1,0 +1,52 @@
+En este punto, ya hemos creado un proyecto Node.js y un servidor local.
+
+Siempre que creamos un proyecto Node.js desde cero o comenzamos a trabajar en un proyecto existente, el 
+primer archivo que creamos o consultamos es el package.json.
+
+El archivo package.json es el archivo principal de cualquier proyecto Node.js. Se utiliza como un archivo 
+de manifiesto, centralizando toda la información necesaria para comprender los componentes de un proyecto, 
+por ejemplo:
+
+* Bibliotecas y dependencias utilizadas en producción y desarrollo.
+* Scripts utilizados por el proyecto para ejecutar el proyecto, como cargar servidores, ejecutar pruebas, 
+compilar archivos para producción, etc.
+* Información sobre versionado, repositorio de código, contacto del equipo responsable.
+* Información sobre varias configuraciones.
+* Datos necesarios para publicar el paquete en NPM (administrador de paquetes de Node.js).
+
+El package.json está estructurado como se muestra en el siguiente ejemplo:
+
+{
+ "name": "alura-curso-node",
+ "version": "1.0.0",
+ "description": "Módulo de primeros pasos del curso de Node.js",
+ "main": "index.js",
+ "scripts": {
+   "start": "node index.js",
+   "test": "jest"
+ },
+ "author": "Leonardo",
+ "license": "ISC",
+ "dependencies": {
+   "modulo-1": "^1.0.0",
+   "modulo-2": "^1.0.3",
+   "modulo-3": "^2.1.0"
+ },
+ "devDependencies": {
+   "nodemon": "^2.0.15",
+   "jest": "^27.2.1"
+ }
+}
+
+Entendamos y detallemos algunos de estos atributos:
+
+* name: aquí es donde defines el nombre con el que se llamará tu módulo.
+* version: versión actual del módulo. NPM utiliza el llamado control de versiones semántico (SemVer).
+* description: define lo que será este módulo. Lo ideal es que sea una descripción breve y clara del objetivo principal.
+* main: define el punto de entrada o archivo inicial de la aplicación.
+* scripts: esta sesión tiene algunos scripts predefinidos, pero también puedes definir los tuyos propios. Para más información sobre scripts revisa el link en links.txt.
+* keywords: es una serie de palabras clave sobre el proyecto.
+* author: son datos de autoría, que pueden contener nombre, correo electrónico, sitio web, etc.
+license: es la licencia elegida para el proyecto. Hay varias opciones de licencia, si tienes curiosidad puedes consultar la lista completa de licencias en el sitio web de SPDX.
+dependencies: define la lista de paquetes necesarios para ejecutar su proyecto en un entorno de producción.
+devDependencies: define la lista de paquetes necesarios para ejecutar el proyecto en un entorno de desarrollo y prueba. Hay otras configuraciones que pueden existir en este archivo, como repositorio Git, página de inicio, peerDependencies, entre otras que se pueden ver en la documentación oficial de NPM.

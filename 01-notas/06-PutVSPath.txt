@@ -1,0 +1,46 @@
+Durante la clase trabajamos con los métodos HTTP más conocidos: GET, POST, PUT y DELETE. Se llama CRUD 
+(Create, Read, Update y Delete; o crear, leer, actualizar y eliminar, en español).
+
+Además de estos cuatro métodos, existen otros que también se utilizan con relativa frecuencia, según 
+las necesidades de la API.
+
+Puedes consultar la lista de métodos y una breve descripción del uso de cada uno de ellos en la documentación 
+de MDN.(https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Methods)
+
+PUT vs PATCH
+En el proyecto, se utilizó el método PUT para realizar cambios en un registro (el Update del CRUD). Sin embargo, 
+existe el método PATCH que también realiza actualizaciones de un registro. Entonces, 
+¿cuál es la diferencia entre ellos?
+
+    * PUT reemplaza completamente el recurso actual con los nuevos datos que se reciben en la solicitud. Si el 
+    recurso anterior no existe, se creará. Pese a esto, no es el método recomendado para crear nuevos recursos, 
+    para eso existe el método POST.
+    * PATCH actualiza parcialmente un recurso ya existente. A diferencia de PUT, que necesita recibir un 
+    recurso completo para realizar el reemplazo completo, PATCH puede recibir sólo los datos que se modificarán 
+    para actualizar solo estos campos.
+
+
+¿Cuándo usar uno u otro?
+    * PUT se puede utilizar en situaciones en las que hay acceso al recurso completo (por ejemplo, todos los 
+    campos del documento que se van a actualizar) o es necesario reemplazar completamente el recurso. Siempre 
+    es necesario enviar el recurso completo (con todos los campos);
+    * PATCH se puede utilizar para actualizaciones parciales y sólo puede recibir el campo que se actualizará, 
+lo que puede significar menos tráfico de datos.
+Al consumir (es decir, usar) una API en su proyecto, consulte siempre la documentación para saber qué 
+métodos están permitidos, ya que la elección entre PUT y PATCH la realiza el equipo que desarrolla la API, 
+tal como lo estamos haciendo nosotros durante el curso.
+
+
+¿Por qué utilizamos PUT en nuestro proyecto?
+En principio, es posible usar tanto PUT como PATCH para realizar actualizaciones en el formato que 
+hacemos en nuestro proyecto, ya que no estamos trabajando con cantidades significativas de datos en el 
+payload ("paquete" de todos los datos enviados en la solicitud).
+
+Como la API utiliza un método mongoose "listo" para realizar la actualización, findByIdAndUpdate, 
+el método ya aborda internamente la cuestión de recuperar el registro completo y también realizar la 
+actualización. Por lo tanto, en este caso, es posible utilizar PUT y enviar solo los datos de reemplazo 
+en el cuerpo de la solicitud.
+
+Todavía hay dos diferencias: PUT se considera un método idempotente y sin efectos secundarios, a 
+diferencia de PATCH, y por tanto un método “seguro”. Puedes encontrar más información sobre el 
+concepto de idempotente, que no cubriremos en este curso, en la documentación de MDN.(https://developer.mozilla.org/en-US/docs/Glossary/Idempotent)

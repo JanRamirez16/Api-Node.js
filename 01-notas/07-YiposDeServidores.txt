@@ -1,0 +1,36 @@
+Durante nuestras primeras clases, ya desarrollamos nuestro conocimiento de API con los siguientes temas:
+
+* Comunicación cliente-servidor mediante protocolo HTTP;
+* Tipos de bases de datos;
+* Creación de una instancia de base de datos MongoDB en Mongo Atlas, un servicio alojado en la nube.
+
+También creamos un servidor local para acceder a nuestras rutas API a través de localhost:3000. Pero 
+¿de qué hablamos exactamente cuando hablamos de servidores en la comunicación cliente-servidor? 
+¿De qué ** tipo** de servidores estamos hablando?
+
+El servidor que creamos para “servir” (o proporcionar) los datos de nuestra API está dirigido a una 
+aplicación capaz de recibir datos, procesarlos y enviar respuestas.
+
+Existen varios tipos de servidores, además de los utilizados para alojar y procesar información a través 
+de API REST. Cada tipo de servidor está diseñado, construido y optimizado para su función específica, por ejemplo:
+
+    * Servidores de bases de datos: almacena, administra y accede a bases de datos, como un servidor Oracle, MySQL o 
+MongoDB (sin incluir servidores en la nube como Atlas).
+    * Servidores de archivos: almacenan archivos y datos. A diferencia de un servicio de almacenamiento de 
+archivos tipo “bucket” que ofrecen los proveedores de la nube (como AWS S3) y al que normalmente se puede 
+acceder desde cualquier lugar a través de Internet, generalmente a los servidores de archivos solo se accede 
+a través de una red interna.
+    * Servidores de archivos estáticos: almacenan y distribuyen archivos “estáticos”, como CSS, imágenes y 
+archivos JavaScript utilizados en sitios web y contenido web. A diferencia de los servidores que alojan 
+API (que necesitan procesar entradas y ofrecer los resultados de este procesamiento), los servidores de 
+archivos estáticos solo "entregan" los archivos solicitados por la solicitud. Incluso los archivos JavaScript, 
+en este caso, se consideran estáticos, ya que toda la ejecución se realiza en el lado del cliente de la 
+solicitud (a través, por ejemplo, del navegador del usuario).
+
+Además de ellos, existen otros tipos de servidores específicos, como los destinados a analizar grandes 
+volúmenes de datos, servidores de respaldo, servidores DNS, entre otros.
+
+Incluso cuando utilizamos servicios de almacenamiento en la nube, siempre debemos recordar que la nube es, 
+entre comillas, “el servidor de otra persona”. Al utilizar la nube, subcontratamos gran parte del trabajo de 
+mantenimiento de los servidores a proveedores de estos servicios, como AWS, Google Cloud, MS Azure, entre otros. 
+Pero los principios siguen siendo los mismos tipos de servidores.

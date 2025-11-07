@@ -1,0 +1,37 @@
+En este curso no abordaremos con tanta profundidad las cuestiones del modelado de datos y 
+las relaciones en bases de datos.
+
+En las bases de datos SQL, la evaluación de los requisitos y el modelado de datos generalmente se 
+realiza antes de la aplicación, ya que SQL es, por definición, más “estricto” en relación con la 
+estructura de una base de datos, los tipos de datos asociados con cada campo y el relación entre 
+tablas.
+
+En una base de datos de objetos como MongoDB, esta estructura es menos rígida y puede actualizarse 
+según las necesidades de la aplicación, por lo que dos documentos de libros pueden ser diferentes 
+entre sí sin requerir cambios significativos en la base de datos.
+
+Sin embargo, en ambos tipos de bases de datos existen tres tipos de relaciones entre datos. 
+Son ellos:
+
+1. Relación “uno a uno” (uno a uno o 1:1), cuando un registro está conectado sólo a otro registro en 
+otro conjunto de datos. Ejemplo: una persona registrada en el sistema de nuestra librería tiene 
+sólo un DNI (Documento Nacional de Identidad) relacionado y no es posible que dos personas 
+diferentes tengan el mismo DNI ni que una persona tenga dos DNI.
+
+2. Relación “uno a muchos” (1:n), cuando un registro se puede conectar a más de un registro en otro 
+conjunto de datos. Ejemplo: las personas registradas en nuestra librería pueden proporcionar más 
+de un número de celular, sin embargo, cada uno de estos números de celular puede estar asociado 
+sólo a una persona a la vez.
+
+3. Relación “muchos a muchos” (muchos a muchos o n:m), cuando más de un registro puede estar 
+relacionado con más de un registro en otro conjunto. Ejemplo: un libro puede tener más de un 
+autor, mientras que un mismo autor puede haber escrito varios libros.
+
+Durante el curso utilizamos la forma simplificada 1:n de la relación entre libro y autor para 
+centrarnos en las funcionalidades de la API.
+
+Practicar con bases de datos también implica analizar el producto que queremos y la aplicación 
+en su conjunto para establecer todas las relaciones entre las partes.
+
+Además, existen dos formas habituales de establecer estas relaciones: incrustación y 
+referenciación, de las que hablaremos más adelante en el curso.

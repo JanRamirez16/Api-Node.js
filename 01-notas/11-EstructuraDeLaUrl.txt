@@ -1,0 +1,35 @@
+Cuando hablamos de las API como “puntos de contacto” entre aplicaciones, es importante señalar que ese 
+contacto se da precisamente a través de cada una de las URL utilizadas, que dentro del contexto de las 
+API llamamos “rutas”.
+
+Las URL (Uniform Resource Locator o Localizador uniforme de recursos) se componen de varias partes. 
+Durante el último video utilizamos una de estas partes, a la que llamamos query o parámetros de 
+consulta.
+
+Repasemos e identifiquemos las partes de una URL usando como ejemplo una búsqueda en el sitio web de 
+Alura:
+
+https://app.aluracursos.com:443/search?query=node
+
+* https:// es el protocolo de comunicación utilizado.
+
+* app.aluracursos.com es el host, compuesto por un subdominio (app) y un dominio (aluracursos.com).
+
+* :443/ es el puerto utilizado para la comunicación. 443 es el puerto utilizado para conexiones de tipo 
+HTTPS y el número normalmente se suprime en la vista predeterminada del navegador. En el caso de 
+conexiones HTTP, el puerto utilizado es el 80.
+
+* /search es la ruta o camino (“path”), así como nuestra API tiene las rutas /libros y /autores. Las 
+rutas API, como en la que estamos trabajando, suelen ser “abstracciones” que se refieren a recursos. 
+Sin embargo, las rutas también se pueden utilizar para localizar recursos en el servidor, por ejemplo 
+/pages/about.html para mostrar la página Acerca de en el navegador.
+
+?query=node son los parámetros de consulta o parámetros de búsqueda. Tenga en cuenta que los parámetros 
+de búsqueda siempre comienzan con ?. Una URL puede contener varios parámetros vinculados entre sí, 
+separados por &. Por ejemplo, ?query=node&type=curso&formacion=javascript.
+
+Las URL también pueden contener fragments o anchors, comúnmente utilizados en el front-end como 
+marcadores para ciertas partes de una página y que no se envían al servidor en las solicitudes.
+
+De ahora en adelante, mire las URL de los sitios web que visita e intente identificar cada parte que 
+se utiliza de diferentes maneras.

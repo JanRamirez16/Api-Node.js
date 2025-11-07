@@ -1,0 +1,41 @@
+Siempre que trabajamos con un proyecto Node.js desde cero, una de las primeras cosas que hacemos es 
+crear un archivo de configuración usando el comando npm init o yarn init, al igual que para todas las 
+instalaciones de librerías externas usamos el comando npm install <nombre del paquete>. 
+o yarn add <nombre del paquete>.
+
+Ambos son administradores de paquetes, siendo NPM un acrónimo de Node Package Manager o 
+administradores de paquetes de Node.
+
+Pero ¿qué son exactamente estos directivos?
+
+Los administradores de paquetes son repositorios de código abierto donde los desarrolladores ponen las soluciones 
+a disposición de la comunidad. Estas soluciones son programas que otras personas han desarrollado y que utilizamos 
+para ahorrar tiempo a la hora de desarrollar nuestro propio código, y van desde libs (pequeñas bibliotecas específicas) 
+hasta frameworks con varios recursos ya preparados. Independientemente del tamaño, llamamos a estos conjuntos de paquetes de 
+código (o módulos).
+
+Algunas de estas bibliotecas son desarrolladas por equipos para resolver un problema específico al que tuvieron 
+que enfrentarse. Luego se ponen a disposición de otras personas con el mismo inconveniente para que los disfruten y utilicen.
+
+Otras bibliotecas las ponen a disposición empresas de software, que utilizan las plataformas de los administradores para 
+distribuir sus soluciones de código. Y al ser de código abierto, también puedes crear y publicar tu biblioteca para que 
+otras personas la descarguen e instalen en sus proyectos.
+
+Instalación local versus global
+
+Estos paquetes de código se pueden instalar localmente, estando disponibles solo para el proyecto en el que se instalaron a través 
+de la carpeta node_modules, y globalmente, instalándose en un directorio NPM general en su computadora y disponible de forma general, 
+sin necesidad de instalarlos por separado en cada uno. proyecto.
+
+La mayoría de las veces, usará la opción local con los comandos npm install <nombre del paquete> o yarn add <nombre del paquete>, 
+ya que es más fácil administrar la versión de las bibliotecas que usamos y, a menudo, un paquete que instalamos. agrega uno o varios 
+otros paquetes auxiliares que necesita para funcionar. Lo ideal es no contaminar el directorio global con bibliotecas que 
+solo se pueden usar en un proyecto.
+
+Algunas bibliotecas y marcos más complejos requerirán que la instalación se realice globalmente para funcionar. 
+¡Siempre vale la pena consultar la documentación de cada uno! Para realizar una instalación de paquete global, 
+usamos los comandos npm install -g <nombre del paquete> o yarn add global <nombre del paquete>.
+
+NPM y YARN tienen algunas diferencias menores en los comandos y en la forma en que manejan los paquetes. Puede 
+leer la documentación de NPM y YARN para obtener más información sobre cómo funcionan los comandos en cada uno.
+

@@ -1,0 +1,12 @@
+Mongodb contra y usuario
+
+Usuario: mymongodb
+Contraseña: mymongodb123
+
+Colocar en la ip list 0.0.0.0 para que se ppueda conectar desde cualquier lugar
+
+
+* MongoDB, como base de datos de objetos, a diferencia de las bases de datos SQL, no está "preocupada" por 
+la repetición de datos. Por ejemplo, si tenemos 5 libros del mismo autor en la base de datos, podemos 
+guardar el mismo objeto de autor completo como un subdocumento de cada uno de los cinco documentos de 
+libros diferentes.

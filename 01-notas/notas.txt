@@ -1,0 +1,25 @@
+* Iniciar con nodejs: npm init -y
+* Colocar dentro de package.json "type":"module"
+* Instalar nodemon de node.js: npm install nodemon
+* npx nodemon server.js, para arrancar el proyecto
+* Instalar mongodb: npm install mongodb
+* Instalar mongose: npm install mongoose
+* Para las variables de ambiente: npm install dotenv
+* varaibles de ambiente para .env
+
+Express tiene 3 propiedades de datos mas usadas 
+
+* req.params → parámetros de ruta.
+* req.query → parámetros de consulta.
+* req.body → cuerpo de la petición.
+
+Por buena práctica, por convención, por arquitectura, cuando hablamos del método get para consultas detalladas, 
+cuando hablamos del método put para actualizar, o el método delete que vamos a ver en el próximo video para 
+borrar, pasamos el identificador en la URL.
+
+
+El uso de la misma ruta para todas las operaciones referidas a una misma entidad 
+(Ejemplo: libro y sus subrutas) forma parte del estándar REST. El método utilizado (GET o POST) 
+es parte de la estructura de la solicitud y la API lo utiliza para procesar correctamente la solicitud 
+y enviar la respuesta en consecuencia.
+Como por ejemplo en nuestro proyecto tango el get y post tienen la misma ruta "libros"

@@ -1,0 +1,21 @@
+Implementamos en el código lo que llamamos un bloque try/catch para "separar" los casos de éxito de los 
+fallos en el procesamiento de solicitudes.
+
+El bloque try/catch es una estructura que se utiliza precisamente cuando es necesario capturar y manejar errores 
+con mayor precisión, permitiendo que los errores sean “capturados y manejados” internamente por la función y 
+evitando que la aplicación deje de funcionar o que el cliente reciba respuestas inesperadas.
+
+En el bloque try insertamos el código que necesita ser “monitoreado” para que se capturen posibles errores, 
+como operaciones en bases de datos o API externas. En caso de éxito, solo se ejecuta el código dentro del try 
+y sus resultados se devuelven fuera de la función, según corresponda.
+
+En el bloque catch insertamos el código que se ejecutará en caso de que ocurran errores en el código dentro del 
+try. Cualquier error que ocurra dentro del try se lanza automáticamente al catch y se recibe a través del 
+parámetro que normalmente llamamos (error) o (e). Una vez dentro, el error se puede manejar y depurar en 
+consecuencia, y el lado del cliente puede recibir una respuesta que tenga sentido.
+
+El try/catch también funciona para capturar y manejar posibles errores en operaciones asincrónicas, 
+como aquellas que involucran operaciones en bancos u otras API.
+
+El manejo de errores es una parte importante del desarrollo de una API. Una vez que finalicemos nuestra 
+API, tendrá la oportunidad de continuar practicando en el próximo curso de capacitación de Node.js con ExpressJS

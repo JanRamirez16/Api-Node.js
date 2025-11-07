@@ -1,0 +1,19 @@
+Además de la URL, las solicitudes HTTP también necesitan puertos específicos para que la comunicación se 
+realice correctamente.
+
+¿Qué son los puertos? También llamados puertos lógicos, son administrados por el sistema operativo y 
+actúan como puntos donde se realizan las conexiones de red. Por ejemplo, la comunicación con la API que 
+estamos desarrollando se realiza a través del puerto 3000.
+
+El número predeterminado de puertos es 65.535. Los puertos se identifican mediante números estandarizados 
+y muchos puertos están asociados con procesos específicos, por ejemplo:
+
+* 5432 se utiliza para conectarse a los servicios de bases de datos PostgreSQL.
+* 3306/3307 se utilizan en conexiones a la base de datos MySQL.
+* 587 utilizado para conexiones SMTP (Protocolo simple de transferencia de correo, el protocolo para 
+enviar y recibir correos electrónicos).
+* 80 es el puerto predeterminado para conexiones HTTP, utilizado por los navegadores.
+Algunos puertos son de “uso común” y pueden ser utilizados por cualquier servicio, como el 3000 que 
+usamos en el curso.
+
+Los puertos son un tema importante cuando hablamos de protocolos de comunicación.

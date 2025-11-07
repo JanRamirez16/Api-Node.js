@@ -1,0 +1,49 @@
+Este curso vamos a desarrollar una API REST, que es un tipo de API extremadamente común en 
+la programación web.
+
+El término REST (representational state transfer o transferencia de estado representacional) 
+representa un modelo para el desarrollo de API web utilizando el protocolo HTTP para transmisión 
+de datos.
+
+Para saber más sobre lo que es REST, confira este artículo sobre los fundamentos de REST.
+
+Por eso, pensando en las API y las interfaces que usamos en la programación, existen otras 
+formas de integrar programas o servicios diferentes, que utilizan otros protocolos de comunicación, 
+casos de uso y modos de acceso.
+
+Las API pueden ser diseñadas para diversos usos, por ejemplo:
+
+Para uso interno dentro de una empresa, por ejemplo, para proporcionar datos como servicio a 
+un sistema más grande.
+
+Para uso “externo”, como cuando la API es desarrollada por la empresa como un producto para 
+ser utilizado por los clientes.
+
+Pueden ser abiertas y de uso gratuito, desarrolladas para uso de la comunidad y son muy comunes 
+para pruebas o proyectos de estudio.
+
+Pueden ser de terceros, como los que utilizamos para integrar servicios externos en nuestros 
+productos.
+
+Además de diversos usos, las API también se pueden desarrollar siguiendo arquitecturas distintas a 
+REST. Aquí hay unos ejemplos:
+
+* API SOAP: SOAP (Protocolo simple de acceso a objetos) utiliza el formato de datos XML y 
+puede utilizar HTTP u otros protocolos en la comunicación. Es un formato más antiguo que REST 
+y muy utilizado por aplicaciones de gran tamaño, pero más lento que REST.
+
+* Event-Driven APIs: las API controladas por eventos, a diferencia de las API REST, no dependen
+de las solicitudes realizadas por el lado del cliente para iniciar la comunicación. En este caso, 
+el cliente o clientes “registrados” en la API se comunican con ella a través de activadores de 
+eventos, como, por ejemplo, el registro de un nuevo usuario.
+
+* API GraphQL: GraphQL es un lenguaje de consulta API y también un tiempo de ejecución para 
+ejecutar estas consultas. Es una alternativa a REST que puede conectarse a varias API y bases 
+de datos diferentes y devolver objetos complejos a través de una única solicitud.
+
+* API gRPC:Remote Procedure Calls (Llamadas a procedimientos remotos), desarrollado por Google, e
+s un marco basado en HTTP2 para la comunicación sincrónica y asincrónica, cuyo objetivo es facilitar 
+una comunicación rápida y simplificada entre diferentes servicios.
+
+Las API son temas bastante extensos y las tecnologías están en constante evolución. Desde el modelo 
+REST se puede ampliar al estudio de otros tipos.

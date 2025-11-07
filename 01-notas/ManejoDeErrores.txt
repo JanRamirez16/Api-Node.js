@@ -1,0 +1,48 @@
+Error de resolución de promesa
+
+Si, en lugar de los datos solicitados (por ejemplo, un arreglo de objetos o un objeto que represente un libro), 
+alguna de las variables devuelve el valor Promise { <pending> }, es posible que haya una promesa no resuelta 
+en algún lugar del código.
+
+Verifique que todas las funciones asincrónicas del proyecto, especialmente aquellas que realizan llamadas a 
+métodos Mongoose, estén marcadas correctamente con async/await. Por ejemplo:
+
+app.get('/libros', async (req, res) => {
+ const listaLibros = await libro.find({});
+ res.status(200).json(listaLibros);
+});
+
+Tenga en cuenta que, en el caso de funciones de devolución de llamada, la palabra clave async debe 
+agregarse antes de los parámetros y esperar antes de la declaración de variable.
+
+En el caso de declaraciones de funciones, se debe agregar async antes de la función:
+
+async function conectaBaseDeDatos() {
+    mongoose.connect(process.env.DB_CONNECTION_STRING);
+    return mongoose.connection;
+}
+
+---------------------------------------------------------------------------------
+¿Error en HTML?
+
+Si, al probar una ruta en Postman, devuelve un mensaje de error formateado con etiquetas HTML, 
+similar a este ejemplo:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot DELETE /libros/64b6b49e85a04a44cad5cdb6</pre>
+</body>
+</html>
+    
+Verifique que la ruta que está probando se haya agregado correctamente al proyecto:
+
+1. Si se agregó correctamente al archivo correcto en la carpeta de rutas;
+2. Si el método HTTP elegido en Postman (por ejemplo, GET) coincide con el ingresado en el enrutador, 
+como router.get();
+3. Si el módulo con las rutas correspondientes se ha agregado al punto de entrada de rutas 
+routes/index.js.

@@ -1,0 +1,60 @@
+El protocolo de comunicación HTTP se basa en solicitudes y respuestas y en la comunicación cliente-servidor.
+    Cada proceso de solicitud-respuesta que utiliza HTTP siempre lo inicia el lado del cliente. 
+    El lado del servidor nunca envía "activamente" ninguna respuesta al lado del cliente que no sea como 
+    resultado de una requisición.
+
+Partes de la requisición:
+
+Las partes que pueden componer una solicitud son:
+* URL, también llamada camino o ruta, que empieza siempre por http:// o https://.
+
+* Header, también llamado encabezado, envía información sobre el cliente o el tipo de solicitud. 
+Algunos datos enviados a través de encabezados son:
+    * host es el dominio del servidor que recibirá la solicitud.
+    * User-agent identifica al cliente, por ejemplo, datos del navegador del que proviene la solicitud.
+    * Content-type es el formato de los datos que se envían en el cuerpo de la solicitud, por ejemplo, JSON, 
+    cadena, etc. Consulte la lista completa de tipos de datos(link) y cómo deben declararse en el encabezado.
+    * Authorization son las credenciales de autenticación para acceder a recursos protegidos.
+    * Accept especifica el formato de devolución esperado en la respuesta, por ejemplo, JSON.
+
+* Body o cuerpo de la requisición, donde se transmiten los datos enviados por el cliente para ser recibidos 
+por el servidor, normalmente utilizado para datos más estructurados y en solicitudes POST, PUT o PATCH. 
+El tipo de datos enviado por el cuerpo debe ser el mismo que el especificado en Content-Type, por ejemplo, 
+application/json.
+
+* Parámetros se insertan en la URL para enviar datos específicos, que se utilizan ampliamente, por ejemplo, 
+para enviar información variable como términos de búsqueda, ID, etc.
+
+* El método HTTP, entre los aceptados por la ruta, especifica el tipo de operación solicitada por el cliente. 
+Los más comunes son los métodos GET, POST, PUT y DELETE. Trabajaremos con estos métodos con más profundidad 
+durante el curso.    
+
+Consulte la lista completa de información del encabezado en la documentación de MDN.
+https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers
+
+
+
+
+Partes de la respuesta
+
+La respuesta a una requisición HTTP es enviada por el servidor al cliente. La respuesta contiene información 
+relativa a la requisición, que puede ser una confirmación de operación, datos solicitados o incluso mensajes de 
+error relevantes en caso de falla en algún momento de la comunicación.
+
+Las partes que pueden componer la respuesta son:
+
+* Status de la respuesta, que contiene la versión HTTP utilizada, el código de estado y el mensaje de estado. 
+Por ejemplo, HTTP/1.1 200 OK.
+
+* Headers, con información adicional sobre la respuesta o el contenido de la respuesta. Por ejemplo:
+    * Content-Type;
+    * Content-Length, que corresponde al tamaño en bytes del cuerpo de la respuesta;
+    * Cache-Control, que son las instrucciones de caché para la respuesta;
+    * Set-Cookie, que agrega un valor de cookie al navegador.
+
+* Body, el cuerpo de la respuesta, que contiene los datos o contenido solicitado por el cliente a 
+través de la solicitud y enviado por el servidor. El formato de los datos del cuerpo dependerá del 
+formato especificado en Content-Type, por ejemplo JSON.
+
+Consulte la lista completa de propiedades del encabezado en este artículo.
+https://en.wikipedia.org/wiki/List_of_HTTP_header_fields

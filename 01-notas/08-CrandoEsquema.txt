@@ -1,0 +1,18 @@
+En esta clase aprendemos sobre modelos (models) y creamos un modelo para libros usando métodos de mongoose.
+
+Repasemos el modelo correspondiente y el código de esquema.
+
+En el archivo src/models/Libro.js
+
+* Importe el módulo mongoose;
+* Cree un esquema llamado libroSchema usando el constructor mongoose.Schema;
+* Establezca las siguientes propiedades en el esquema:
+    * id como tipo mongoose.Schema.Types.ObjectId;
+    * titulo como tipo String y obligatorio;
+    * editor como tipo String;
+    * precio como tipo Number;
+    * páginas como tipo Number.
+* Pase un objeto como segundo parámetro a mongoose.Schema con la propiedad versionKey establecida en false;
+* Cree un modelo llamado libro usando el método mongoose.model, pasando el nombre libros para definir como se 
+llamará la colección que mantendra estos documentos y el esquema libroSchema;
+* Exporte el modelo de libro por default.
